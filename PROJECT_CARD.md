@@ -16,8 +16,6 @@ Repository: https://github.com/antonelakk/Gym-Management-System
 
 ## The idea
 
-What the program does, in two sentences:
-
 Gym Management System is a Java console application that manages gym members, trainers, memberships, workout plans, and payments. It allows gym staff to register members, assign trainers, manage subscriptions, and monitor membership information.
 
 Who uses it, and what they want to get done:
@@ -26,7 +24,7 @@ Gym staff use the program to manage daily gym activities, register new members, 
 
 ## Classes
 
-| Class | What it is responsible for, in one sentence |
+| Class | What it is responsible for:|
 |-------|---------------------------------------------|
 | Person | An abstract class that stores the basic personal information shared by members and trainers. |
 | Member | Stores member information and manages their membership and assigned workout plan. |
