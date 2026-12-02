@@ -9,7 +9,7 @@ Team name: FitTrack
 |------|-----------------|
 | Antonela Kushta | antonelakk |
 | Alisa Balla |alisab223 |
-| Bjorni Lala | To be added |
+| Bjorni Lala |ing-bjorni |
 | Galip Rrena | To be added |
 
 Repository: https://github.com/antonelakk/Gym-Management-System
