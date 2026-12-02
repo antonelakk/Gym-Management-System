@@ -1,31 +1,30 @@
-
-# Project card
+# Project Card
 
 ## Team
 
 Team name: FitTrack
 
 | Name | GitHub username |
-|------|-----------------|
+|---|---|
 | Antonela Kushta | antonelakk |
-| Alisa Balla |alisab223 |
-| Bjorni Lala |ing-bjorni |
+| Alisa Balla | alisab223 |
+| Bjorni Lala | ing-bjorni |
 | Galip Rrena | galiprrena07-hub |
 
 Repository: https://github.com/antonelakk/Gym-Management-System
 
-## The idea
+## The Idea
 
 Gym Management System is a Java console application that manages gym members, trainers, memberships, workout plans, and payments. It allows gym staff to register members, assign trainers, manage subscriptions, and monitor membership information.
 
-Who uses it, and what they want to get done:
+**Who uses it, and what they want to get done:**
 
 Gym staff use the program to manage daily gym activities, register new members, organize training plans, and keep track of memberships and payments.
 
 ## Classes
 
-| Class | What it is responsible for:|
-|-------|---------------------------------------------|
+| Class | What it is responsible for |
+|---|---|
 | Person | An abstract class that stores the basic personal information shared by members and trainers. |
 | Member | Stores member information and manages their membership and assigned workout plan. |
 | Trainer | Stores trainer information and manages their assigned members. |
@@ -36,9 +35,9 @@ Gym staff use the program to manage daily gym activities, register new members, 
 
 ## Relationships
 
-- Hierarchy: abstract class Person with subclasses Member and Trainer. The method each subclass does differently: displayRole().
-- Owns a list: Gym holds lists of Member and Trainer objects and is the only class that adds or removes them.
-- Enum: MembershipType with the constants BASIC, STANDARD, and PREMIUM, each carrying a membership price.
+- **Hierarchy:** Abstract class Person with subclasses Member and Trainer. Both subclasses implement the displayRole() method differently.
+- **Owns a list:** Gym holds lists of Member and Trainer objects and is responsible for adding and removing them.
+- **Enum:** MembershipType with the constants BASIC, STANDARD, and PREMIUM, each associated with a membership price.
 
 ## Menu
 
@@ -55,10 +54,10 @@ Gym staff use the program to manage daily gym activities, register new members, 
 
 The next version will support attendance tracking, membership renewal, user authentication, and detailed workout progress reports.
 
-## Who builds what first
+## Who Builds What First
 
 | Member | The part they build first |
-|--------|---------------------------|
+|---|---|
 | Antonela Kushta | Person, Member, and Trainer |
 | Alisa Balla | Membership and Payment |
 | Bjorni Lala | WorkoutPlan and exercise management |
