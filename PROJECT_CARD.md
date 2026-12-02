@@ -8,7 +8,7 @@ Team name: FitTrack
 | Name | GitHub username |
 |------|-----------------|
 | Antonela Kushta | antonelakk |
-| Alisa Balla | To be added |
+| Alisa Balla |alisab223 |
 | Bjorni Lala | To be added |
 | Galip Rrena | To be added |
 
