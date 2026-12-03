@@ -1,5 +1,6 @@
 
-# Project card
+
+# Project Card
 
 ## Team
 
@@ -14,32 +15,32 @@ Team name: FitTrack
 
 Repository: https://github.com/antonelakk/Gym-Management-System
 
-## The idea
+## The Idea
 
-Gym Management System is a Java console application that helps gym staff manage members, trainers, memberships, workout plans, and payments. It allows staff to register members and trainers, assign trainers, manage subscriptions, create workout plans, and record payments.
+Gym Management System is a Java console application designed to help gym staff manage members, trainers, memberships, workout plans, and payments. It provides basic operations for registering members and trainers, assigning trainers, managing memberships, creating workout plans, and recording payments.
 
 **Who uses it, and what they want to get done:**
 
-Gym staff use the program to organize daily gym activities, manage member information, assign trainers, and keep track of memberships and payments.
+Gym staff use the program to organize daily gym activities, maintain member and trainer information, manage subscriptions, assign trainers, and keep track of payments and workout plans.
 
 ## Classes
 
 | Class | What it is responsible for |
 |---|---|
 | Person | An abstract class that stores common personal information and defines the getRoleDescription() method. |
-| Member | Represents a gym member, stores membership and workout plan information, and identifies members by a unique member ID. |
-| Trainer | Represents a gym trainer and stores information about assigned members and training responsibilities. |
-| Membership | Stores membership details, including type, duration, and price. |
-| WorkoutPlan | Stores a workout plan and its exercises for a gym member. |
+| Member | Represents a gym member, stores their unique member ID, and provides member-specific information. |
+| Trainer | Represents a gym trainer and stores their trainer ID and specialization. |
+| Membership | Manages membership information, including membership type, duration, price, and status. |
+| WorkoutPlan | Stores and manages a workout plan, including its name, description, and exercises. |
 | Payment | Records payment information, including amount, date, and payment status. |
-| Gym | Manages the collection of people, memberships, workout plans, and gym operations. |
+| Gym | Manages the collection of people and coordinates the main gym operations. |
 
 ## Relationships
 
-- **Hierarchy:** Abstract class Person with subclasses Member and Trainer. Both override getRoleDescription(), returning a different description of their roles.
-- **Owns a list:** Gym holds a private List<Person> and is the only class responsible for adding and removing people. It never exposes its internal list directly.
-- **Polymorphism:** Gym can iterate through its List<Person> and call getRoleDescription() on each object without using instanceof.
-- **Enum:** MembershipType with the constants BASIC, STANDARD, and PREMIUM, each carrying a membership price.
+- **Hierarchy:** Abstract class Person with subclasses Member and Trainer. Both subclasses override getRoleDescription(), providing a different description of their respective roles.
+- **Owns a list:** Gym holds a private List<Person> and is responsible for adding and removing people. It does not expose its internal list directly.
+- **Polymorphism:** Gym iterates through its List<Person> and calls getRoleDescription() on each object, without using instanceof.
+- **Enum:** MembershipType contains the constants BASIC, STANDARD, and PREMIUM, each carrying a membership price.
 - **Equality:** Member overrides equals() and hashCode() using its unique member ID to identify members.
 
 ## Menu
@@ -57,9 +58,9 @@ Gym staff use the program to organize daily gym activities, manage member inform
 
 ## Sprint 2
 
-The next version will support attendance tracking, membership renewal, user authentication, file storage, and detailed workout progress reports.
+The next version will include attendance tracking, membership renewals, user authentication, data persistence through file storage, and detailed workout progress reports.
 
-## Who builds what first
+## Who Builds What First
 
 | Member | The part they build first |
 |---|---|
