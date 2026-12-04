@@ -69,3 +69,63 @@ The next version will include attendance tracking, membership renewals, user aut
 | Bjorni Lala | WorkoutPlan and exercise management |
 | Galip Rrena | Gym and collection management |
 
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class Person {
+        <<abstract>>
+        -String name
+        -String email
+        +getRoleDescription() String
+        +calculateMonthlyAmount() double
+        +canAccessGym(LocalTime) boolean
+    }
+    class Member {
+        -String memberId
+        -Membership membership
+        -WorkoutPlan plan
+        -Trainer trainer
+    }
+    class Trainer {
+        -String trainerId
+        -String specialization
+        -int clientCount
+    }
+    class Membership {
+        -MembershipType type
+        -LocalDate start
+        -LocalDate end
+        +isActive() boolean
+    }
+    class MembershipType {
+        <<enumeration>>
+        BASIC
+        STANDARD
+        PREMIUM
+    }
+    class WorkoutPlan {
+        -String name
+        -String description
+        -List~String~ exercises
+    }
+    class Payment {
+        -String memberId
+        -double amount
+        -LocalDate date
+    }
+    class Gym {
+        -List~Person~ people
+        -List~Payment~ payments
+    }
+    Person <|-- Member
+    Person <|-- Trainer
+    Member *-- "0..1" Membership
+    Member *-- "0..1" WorkoutPlan
+    Member --> "0..1" Trainer
+    Membership --> MembershipType
+    Gym o-- Person
+    Gym *-- Payment
+```
+
