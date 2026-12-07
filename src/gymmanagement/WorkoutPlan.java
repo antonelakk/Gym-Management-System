@@ -68,6 +68,7 @@ public class WorkoutPlan {
         exercises.add(clean);
     }
 
+    /** Heq një ushtrim; kthen true nëse u gjet dhe u hoq. */
     public boolean removeExercise(String exercise) {
         if (exercise == null) {
             return false;
@@ -81,5 +82,4 @@ public class WorkoutPlan {
         return "Plan " + planId + ": " + planName + " - " + description
                 + "\nExercises: " + exercises;
     }
-}
 }
