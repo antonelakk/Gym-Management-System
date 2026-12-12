@@ -11,9 +11,9 @@ public abstract class Person {
             throw new IllegalArgumentException("Name cannot be empty.");
         }
 
-        if (email == null || email.trim().isEmpty() || !email.contains("@")) {
-            throw new IllegalArgumentException("A valid email is required.");
-        }
+       if (email == null || email.trim().isEmpty() || !email.trim().contains("@")) {
+    throw new IllegalArgumentException("A valid email is required.");
+}
 
         this.name = name.trim();
         this.email = email.trim();
