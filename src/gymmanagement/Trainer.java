@@ -48,7 +48,7 @@ public class Trainer extends Person {
         return clientCount >= MAX_CLIENTS;
     }
 
-   
+    /** Pranon një klient të ri; refuzon nëse trajneri është plot. */
     public void addClient() {
         if (isFull()) {
             throw new IllegalStateException(
@@ -65,19 +65,37 @@ public class Trainer extends Person {
 
     @Override
     public String getRoleDescription() {
-        return "Gym Trainer";
+        return "Gym Trainer (" + specialization + ", " + clientCount + " clients)";
     }
 
-   
+    /** Paga = bazë + bonus për çdo klient. */
     @Override
     public double calculateMonthlyAmount() {
         return BASE_SALARY + clientCount * BONUS_PER_CLIENT;
     }
 
- 
+    /** Trajneri ka akses gjithmonë. */
     @Override
     public boolean canAccessGym(LocalTime time) {
         return true;
     }
-}
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Trainer other = (Trainer) obj;
+        return trainerId == other.trainerId;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(trainerId);
+    }
 }
