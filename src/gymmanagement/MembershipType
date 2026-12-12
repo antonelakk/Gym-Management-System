@@ -1,0 +1,32 @@
+package gymmanagement;
+
+import java.time.LocalTime;
+
+public enum MembershipType {
+    BASIC(20.0, 6, 16),
+    STANDARD(35.0, 6, 22),
+    PREMIUM(50.0, 0, 24);
+
+    private final double monthlyPrice;
+    private final int openHour;
+    private final int closeHour;
+
+    MembershipType(double monthlyPrice, int openHour, int closeHour) {
+        this.monthlyPrice = monthlyPrice;
+        this.openHour = openHour;
+        this.closeHour = closeHour;
+    }
+
+    public double getMonthlyPrice() {
+        return monthlyPrice;
+    }
+
+    public boolean allowsAccessAt(LocalTime time) {
+        if (time == null) {
+            return false;
+        }
+
+        int hour = time.getHour();
+        return hour >= openHour && hour < closeHour;
+    }
+}
