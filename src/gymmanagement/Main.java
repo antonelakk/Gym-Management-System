@@ -76,3 +76,21 @@ public class Main {
             throw new IllegalArgumentException(label + " must be a number.");
         }
     }
+ // ===================== ANTONELA =====================
+
+    private static void registerMember(Gym gym) {
+        int id = readInt("Member ID");
+        String name = ask("Name");
+        String email = ask("Email");
+        gym.addMember(new Member(id, name, email));
+        System.out.println("Member registered.");
+    }
+
+    private static void registerTrainer(Gym gym) {
+        int id = readInt("Trainer ID");
+        String name = ask("Name");
+        String email = ask("Email");
+        String specialization = ask("Specialization");
+        gym.addTrainer(new Trainer(id, name, email, specialization));
+        System.out.println("Trainer registered.");
+    }
