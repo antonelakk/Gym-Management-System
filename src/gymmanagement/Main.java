@@ -104,6 +104,30 @@ public class Main {
         gym.addTrainer(new Trainer(id, name, email, specialization));
         System.out.println("Trainer registered.");
     }
+    
+    // ===================== ALISA =====================
+
+    private static void buyMembership(Gym gym) {
+        int memberId = readInt("Member ID");
+
+        System.out.println("Types: BASIC (20/month), STANDARD (35/month), PREMIUM (50/month)");
+        MembershipType type;
+        try {
+            type = MembershipType.valueOf(ask("Type").toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Unknown membership type.");
+        }
+
+        int months = readInt("Months");
+        System.out.println("Total price: " + type.getMonthlyPrice() * months + " EUR");
+        double amount = readDouble("Amount paid");
+        String method = ask("Payment method (e.g. Cash, Card)");
+
+        Payment payment = gym.buyMembership(memberId, type, months, amount, method, LocalDate.now());
+        System.out.println("Payment recorded:\n" + payment);
+        System.out.println(gym.findMember(memberId).getMembership());
+    }
+
  // ===================== BJORNI =====================
 
     private static void createPlan(Gym gym) {
