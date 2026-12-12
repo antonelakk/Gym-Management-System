@@ -71,13 +71,20 @@ public class Main {
         }
     }
 
-    private static double readDouble(String label) {
-        String text = ask(label);
-        try {
-            return Double.parseDouble(text);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(label + " must be a number.");
+   private static double readDouble(String label) {
+    String text = ask(label);
+    try {
+        double value = Double.parseDouble(text);
+
+        if (!Double.isFinite(value)) {
+            throw new IllegalArgumentException(label + " must be a finite number.");
         }
+
+        return value;
+
+    } catch (NumberFormatException e) {
+        throw new IllegalArgumentException(label + " must be a number.");
+    }
     }
  // ===================== ANTONELA =====================
 
