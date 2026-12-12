@@ -9,7 +9,7 @@ import java.util.Scanner;
  *  - Bjorni:   skeleti (main, printMenu, ask, readInt, readDouble), createPlan, displayAll
  *  - Antonela: registerMember, registerTrainer
  *  - Alisa:    buyMembership
- *  - Galip:    assignTrainer
+ *  - Galip:    assignTraine
  */
 public class Main {
 
