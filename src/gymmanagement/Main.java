@@ -14,10 +14,13 @@ import java.util.Scanner;
 public class Main {
 
     private static final Scanner in = new Scanner(System.in);
-// ===================== BJORNI: skeleti =====================
+// ===================== BJORNI:=====================
 
-    public static void main(String[] args) {
+ public static void main(String[] args) {
         Gym gym = new Gym();
+
+        loadSampleData(gym);
+
         boolean running = true;
 
         while (running) {
@@ -94,3 +97,50 @@ public class Main {
         gym.addTrainer(new Trainer(id, name, email, specialization));
         System.out.println("Trainer registered.");
     }
+ // ===================== BJORNI =====================
+
+    private static void createPlan(Gym gym) {
+        int memberId = readInt("Member ID");
+        String name = ask("Plan name");
+        String description = ask("Description");
+
+        WorkoutPlan plan = new WorkoutPlan(gym.nextPlanId(), name, description);
+
+        String exercise = ask("Exercise (empty to finish)");
+        while (!exercise.isEmpty()) {
+            try {
+                plan.addExercise(exercise);
+            } catch (IllegalArgumentException e) {
+                System.out.println("ERROR: " + e.getMessage());
+            }
+            exercise = ask("Next exercise (empty to finish)");
+        }
+
+        gym.createWorkoutPlan(memberId, plan);
+        System.out.println("Plan created:\n" + plan);
+    }
+
+    private static void displayAll(Gym gym) {
+        String text = ask("Time for the access check (HH:mm, empty = now)");
+        LocalTime time;
+        try {
+            time = text.isEmpty() ? LocalTime.now() : LocalTime.parse(text);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Time must be in the format HH:mm.");
+        }
+
+        for (String line : gym.describeAll(time)) {
+            System.out.println(line);
+        }
+        System.out.printf("Total revenue: %.2f EUR%n", gym.totalRevenue());
+    }
+    private static void loadSampleData(Gym gym) {
+
+        gym.addMember(new Member(1, "Ada Lovelace", "ada@gmail.com"));
+        gym.addMember(new Member(2, "Alan Turing", "alan@gmail.com"));
+        gym.addMember(new Member(3, "Katherine Johnson", "katherine@gmail.com"));
+
+        gym.addTrainer(new Trainer(1, "Grace Hopper", "grace@gmail.com", "Strength"));
+
+    }
+}
