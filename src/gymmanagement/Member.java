@@ -77,4 +77,4 @@ public class Member extends Person {
         return Integer.hashCode(memberId);
     }
 }
-}
+
