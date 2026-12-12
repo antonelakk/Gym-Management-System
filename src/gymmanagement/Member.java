@@ -46,16 +46,16 @@ public class Member extends Person {
         return "Gym Member";
     }
 
-    /** Paguan çmimin e llojit të anëtarësisë; 0 nëse nuk ka anëtarësi aktive. */
     @Override
     public double calculateMonthlyAmount() {
         return hasActiveMembership() ? membership.getType().getMonthlyPrice() : 0.0;
     }
 
-    /** Hyn vetëm me anëtarësi aktive dhe brenda orarit të llojit të saj. */
-    @Override
+      @Override
     public boolean canAccessGym(LocalTime time) {
-        return hasActiveMembership() && membership.allowsAccessAt(time);
+        return time != null
+                && hasActiveMembership()
+                && membership.allowsAccessAt(time);
     }
 
     @Override
