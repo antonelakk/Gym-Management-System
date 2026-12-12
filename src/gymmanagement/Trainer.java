@@ -76,9 +76,9 @@ public class Trainer extends Person {
 
     /** Trajneri ka akses gjithmonë. */
     @Override
-    public boolean canAccessGym(LocalTime time) {
-        return true;
-    }
+public boolean canAccessGym(LocalTime time) {
+    return time != null;
+}
 
     @Override
     public boolean equals(Object obj) {
