@@ -127,7 +127,14 @@ public class Main {
         System.out.println("Payment recorded:\n" + payment);
         System.out.println(gym.findMember(memberId).getMembership());
     }
+// ===================== GALIP =====================
 
+    private static void assignTrainer(Gym gym) {
+        int memberId = readInt("Member ID");
+        int trainerId = readInt("Trainer ID");
+        gym.assignTrainer(memberId, trainerId);
+        System.out.println("Trainer assigned.");
+    }
  // ===================== BJORNI =====================
 
     private static void createPlan(Gym gym) {
