@@ -1,0 +1,172 @@
+package gymmanagement;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
+
+
+public class Gym {
+
+    private final List<Person> people = new ArrayList<>();
+    private final List<Payment> payments = new ArrayList<>();
+
+    private int nextPaymentId = 1;
+    private int nextMembershipId = 1;
+    private int nextPlanId = 1;
+
+  
+
+    /** Shton anëtar; refuzon ID të dyfishtë (equals() krahason memberId). */
+    public void addMember(Member member) {
+        if (member == null) {
+            throw new IllegalArgumentException("Member cannot be null.");
+        }
+        if (people.contains(member)) {
+            throw new IllegalArgumentException("A member with ID " + member.getMemberId() + " already exists.");
+        }
+        people.add(member);
+    }
+
+    /** Shton trajner; refuzon ID të dyfishtë. */
+    public void addTrainer(Trainer trainer) {
+        if (trainer == null) {
+            throw new IllegalArgumentException("Trainer cannot be null.");
+        }
+        if (people.contains(trainer)) {
+            throw new IllegalArgumentException("A trainer with ID " + trainer.getTrainerId() + " already exists.");
+        }
+        people.add(trainer);
+    }
+
+  
+
+    public Member findMember(int memberId) {
+        for (Person p : people) {
+            if (p instanceof Member && ((Member) p).getMemberId() == memberId) {
+                return (Member) p;
+            }
+        }
+        throw new IllegalArgumentException("No member found with ID " + memberId + ".");
+    }
+
+    public Trainer findTrainer(int trainerId) {
+        for (Person p : people) {
+            if (p instanceof Trainer && ((Trainer) p).getTrainerId() == trainerId) {
+                return (Trainer) p;
+            }
+        }
+        throw new IllegalArgumentException("No trainer found with ID " + trainerId + ".");
+    }
+
+    /** ID e radhës për një plan të ri (Main e përdor kur krijon WorkoutPlan). */
+    public int nextPlanId() {
+        return nextPlanId++;
+    }
+
+    // ---------- Veprimet kryesore ----------
+
+    /**
+     * Blen ose rinovon anëtarësinë dhe regjistron pagesën.
+     * Refuzon nëse shuma është më e vogël se çmimi total (çmimi mujor * muajt).
+     */
+    public Payment buyMembership(int memberId, MembershipType type, int months,
+                                 double amount, String method, LocalDate today) {
+        Member member = findMember(memberId);
+
+        if (type == null) {
+            throw new IllegalArgumentException("Membership type is required.");
+        }
+        if (months <= 0) {
+            throw new IllegalArgumentException("Months must be positive.");
+        }
+
+        double price = type.getMonthlyPrice() * months;
+        if (amount < price) {
+            throw new IllegalArgumentException("Amount " + amount + " is lower than the price " + price
+                    + " for " + months + " month(s) of " + type + ".");
+        }
+
+        // Krijohet pagesa së pari: hedh përjashtim nëse të dhënat janë të pavlefshme
+        Payment payment = new Payment(nextPaymentId, memberId, amount, today, method);
+
+        if (member.getMembership() == null) {
+            Membership membership = new Membership(nextMembershipId, type, months);
+            membership.activate(today);
+            member.setMembership(membership);
+            nextMembershipId++;
+        } else {
+            member.getMembership().renew(type, months, today);
+        }
+
+        payment.markAsPaid();
+        payments.add(payment);
+        nextPaymentId++;
+        return payment;
+    }
+
+    /** Cakton trajner; kërkon anëtarësi aktive dhe trajner jo të plotë. */
+    public void assignTrainer(int memberId, int trainerId) {
+        Member member = findMember(memberId);
+        Trainer trainer = findTrainer(trainerId);
+
+        if (!member.hasActiveMembership()) {
+            throw new IllegalStateException("The member has no active membership.");
+        }
+        if (member.getTrainer() == trainer) {
+            throw new IllegalStateException("This trainer is already assigned to the member.");
+        }
+
+        trainer.addClient();                        
+        if (member.getTrainer() != null) {
+            member.getTrainer().removeClient();     
+        }
+        member.setTrainer(trainer);
+    }
+
+    /** Vendos planin te anëtari; kërkon anëtarësi aktive. */
+    public void createWorkoutPlan(int memberId, WorkoutPlan plan) {
+        Member member = findMember(memberId);
+
+        if (plan == null) {
+            throw new IllegalArgumentException("Plan cannot be null.");
+        }
+        if (!member.hasActiveMembership()) {
+            throw new IllegalStateException("A workout plan cannot be created without an active membership.");
+        }
+        member.setPlan(plan);
+    }
+
+   
+
+    /** Një rresht për çdo person: roli, shuma mujore dhe aksesi në orën e dhënë. */
+    public List<String> describeAll(LocalTime time) {
+        List<String> lines = new ArrayList<>();
+        for (Person p : people) {
+            lines.add(String.format("%-4s %-12s %-34s %8.2f EUR  access at %s: %s",
+                    p.getId(), p.getName(), p.getRoleDescription(),
+                    p.calculateMonthlyAmount(), time, p.canAccessGym(time) ? "YES" : "NO"));
+        }
+        return lines;
+    }
+
+    /** Të ardhurat totale nga pagesat e konfirmuara. */
+    public double totalRevenue() {
+        double sum = 0;
+        for (Payment p : payments) {
+            if (p.isPaid()) {
+                sum += p.getAmount();
+            }
+        }
+        return sum;
+    }
+
+    /** Kopje e listës, jo lista e brendshme. */
+    public List<Payment> getPayments() {
+        return new ArrayList<>(payments);
+    }
+
+    public int getPeopleCount() {
+        return people.size();
+    }
+}
