@@ -267,3 +267,8 @@ classDiagram
     Main ..> Gym : uses
 ```
 
+## AI Tools Usage
+
+AI tools were used as supporting resources during the development of this project. They helped with understanding object-oriented programming concepts, reviewing code structure and identifying errors.
+
+The team reviewed, tested, and worked on the implementation to understand how the complete application works.
