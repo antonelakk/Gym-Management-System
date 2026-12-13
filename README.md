@@ -94,10 +94,13 @@ classDiagram
         <<abstract>>
         -String name
         -String email
-        +getId() String
-        +getRoleDescription() String
-        +calculateMonthlyAmount() double
-        +canAccessGym(LocalTime) boolean
+        +Person(String name, String email)
+        +getName() String
+        +getEmail() String
+        +getId()* String
+        +getRoleDescription()* String
+        +calculateMonthlyAmount()* double
+        +canAccessGym(LocalTime time)* boolean
     }
 
     class Member {
@@ -105,19 +108,43 @@ classDiagram
         -Membership membership
         -WorkoutPlan plan
         -Trainer trainer
+        +Member(int memberId, String name, String email)
+        +getMemberId() int
+        +getId() String
+        +getMembership() Membership
+        +setMembership(Membership membership) void
+        +getPlan() WorkoutPlan
+        +setPlan(WorkoutPlan plan) void
+        +getTrainer() Trainer
+        +setTrainer(Trainer trainer) void
         +hasActiveMembership() boolean
-        +equals(Object) boolean
+        +getRoleDescription() String
+        +calculateMonthlyAmount() double
+        +canAccessGym(LocalTime time) boolean
+        +equals(Object obj) boolean
         +hashCode() int
     }
 
     class Trainer {
+        <<class>>
+        +BASE_SALARY$ double
+        +BONUS_PER_CLIENT$ double
+        +MAX_CLIENTS$ int
         -int trainerId
         -String specialization
         -int clientCount
+        +Trainer(int trainerId, String name, String email, String specialization)
+        +getTrainerId() int
+        +getId() String
+        +getSpecialization() String
+        +getClientCount() int
+        +isFull() boolean
         +addClient() void
         +removeClient() void
-        +isFull() boolean
-        +equals(Object) boolean
+        +getRoleDescription() String
+        +calculateMonthlyAmount() double
+        +canAccessGym(LocalTime time) boolean
+        +equals(Object obj) boolean
         +hashCode() int
     }
 
@@ -127,12 +154,20 @@ classDiagram
         -int durationInMonths
         -LocalDate startDate
         -boolean active
-        +activate(LocalDate) void
-        +deactivate() void
-        +renew(MembershipType, int, LocalDate) void
-        +isActive() boolean
+        +Membership(int membershipId, MembershipType type, int durationInMonths)
+        +getMembershipId() int
+        +getType() MembershipType
+        +getDurationInMonths() int
         +getPrice() double
-        +allowsAccessAt(LocalTime) boolean
+        +getStartDate() LocalDate
+        +getEndDate() LocalDate
+        +isActive(LocalDate date) boolean
+        +isActive() boolean
+        +activate(LocalDate date) void
+        +deactivate() void
+        +renew(MembershipType type, int months, LocalDate date) void
+        +allowsAccessAt(LocalTime time) boolean
+        +toString() String
     }
 
     class MembershipType {
@@ -144,7 +179,23 @@ classDiagram
         -int openHour
         -int closeHour
         +getMonthlyPrice() double
-        +allowsAccessAt(LocalTime) boolean
+        +allowsAccessAt(LocalTime time) boolean
+    }
+
+    class WorkoutPlan {
+        -int planId
+        -String planName
+        -String description
+        -List~String~ exercises
+        +WorkoutPlan(int planId, String planName, String description)
+        +getPlanId() int
+        +getPlanName() String
+        +getDescription() String
+        +getExercises() List~String~
+        +getExerciseCount() int
+        +addExercise(String exercise) void
+        +removeExercise(String exercise) boolean
+        +toString() String
     }
 
     class Payment {
@@ -154,19 +205,65 @@ classDiagram
         -LocalDate paymentDate
         -String paymentMethod
         -boolean paid
-        +markAsPaid() void
-        +isPaid() boolean
+        +Payment(int paymentId, int memberId, double amount, LocalDate paymentDate, String paymentMethod)
+        +getPaymentId() int
+        +getMemberId() int
         +getAmount() double
+        +getPaymentDate() LocalDate
+        +getPaymentMethod() String
+        +isPaid() boolean
+        +markAsPaid() void
+        +toString() String
     }
 
-    class WorkoutPlan {
-        -int planId
-        -String name
-        -String description
-        -List~String~ exercises
-        +addExercise(String) void
-        +removeExercise(String) boolean
-        +getExercises() List
+    class Gym {
+        -List~Person~ people
+        -List~Payment~ payments
+        -int nextPaymentId
+        -int nextMembershipId
+        -int nextPlanId
+        +addMember(Member member) void
+        +addTrainer(Trainer trainer) void
+        +findMember(int memberId) Member
+        +findTrainer(int trainerId) Trainer
+        +nextPlanId() int
+        +buyMembership(int memberId, MembershipType type, int months, double amount, String method, LocalDate today) Payment
+        +assignTrainer(int memberId, int trainerId) void
+        +createWorkoutPlan(int memberId, WorkoutPlan plan) void
+        +describeAll(LocalTime time) List~String~
+        +totalRevenue() double
+        +getPayments() List~Payment~
+        +getPeopleCount() int
     }
 
-   
+    class Main {
+        -Scanner in
+        +main(String[] args) void
+        -loadSampleData(Gym gym) void
+        -printMenu() void
+        -ask(String message) String
+        -readInt(String message) int
+        -readDouble(String message) double
+        -registerMember(Gym gym) void
+        -registerTrainer(Gym gym) void
+        -buyMembership(Gym gym) void
+        -assignTrainer(Gym gym) void
+        -createPlan(Gym gym) void
+        -displayAll(Gym gym) void
+    }
+
+    Person <|-- Member
+    Person <|-- Trainer
+
+    Gym o-- "0..*" Person : manages
+    Gym o-- "0..*" Payment : records
+
+    Member "0..1" --> "1" Membership : has
+    Member "0..1" --> "1" WorkoutPlan : has
+    Member "0..*" --> "0..1" Trainer : assigned to
+
+    Membership --> MembershipType : uses
+
+    Main ..> Gym : uses
+```
+
